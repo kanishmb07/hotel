@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .page-wrapper {
+        align-items: flex-start !important;
+        justify-content: center !important;
+        padding: 20px !important;
+    }
+
+    .history-box {
+        width: 100%;
+        background: rgba(255,255,255,0.08);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(255,215,0,0.2);
+    }
+
+    .search-bar {
+        margin: 20px 0;
+    }
+
+    .search-bar input {
+        width: 350px;
+        max-width: 100%;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 16px;
+        border: 1px solid #444;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    th {
+        background: rgba(255,215,0,0.15);
+    }
+
+    tr:hover {
+        background: rgba(255,255,255,0.04);
+    }
+
+    .pdf-btn {
+        background: gold;
+        color: black;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+</style>
+
+<div class="history-box">
+    <h1>📜 Booking History</h1>
+
+    <div class="search-bar">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search by customer name or room no"
+            onkeyup="filterTable()"
+        >
+    </div>
+
+    <div class="table-wrapper">
+        <table id="historyTable">
+            <tr>
+                <th>Customer</th>
+                <th>Room No</th>
+                <th>Room Type</th>
+                <th>Total Bill</th>
+                <th>Booked Date & Time</th>
+                <th>Invoice</th>
+                <th>Payment</th>
+                <th>Method</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record.customer_name }}</td>
+                <td>{{ record.room_number }}</td>
+                <td>{{ record.room_type }}</td>
+                <td>₹{{ record.total_amount }}</td>
+                <td>{{ record.booking_time|date:"d-m-Y h:i A" }}</td>
+                <td>
+                    <a class="pdf-btn" href="/download-bill/{{ record.id }}/">PDF</a>
+                </td>
+                <td>{{ record.payment_status }}</td>
+                <td>{{ record.payment_method }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<script>
+function filterTable() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let table = document.getElementById("historyTable");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let name = rows[i].getElementsByTagName("td")[0];
+        let room = rows[i].getElementsByTagName("td")[1];
+
+        if (!name || !room) continue;
+
+        let nameText = name.textContent.toLowerCase();
+        let roomText = room.textContent.toLowerCase();
+
+        if (nameText.includes(input) || roomText.includes(input)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+</script>
+{% endblock %}

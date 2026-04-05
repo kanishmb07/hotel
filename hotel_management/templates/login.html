@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>🏨 Hotel Staff Login</h1>
+    {% if messages %}
+    {% for message in messages %}
+        <div style="
+            background: rgba(0,255,0,0.15);
+            color: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align:center;
+        ">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">🔐 Staff Login</button>
+    </form>
+
+    <a href="/signup/">Create Staff Account</a>
+
+    <hr style="margin: 25px 0; border-color: #444;">
+
+    <a href="/feedback-login/" class="feedback-btn">
+        ⭐ Customer Feedback
+    </a>
+</div>
+
+<style>
+.feedback-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.feedback-btn:hover {
+    background: rgba(255,215,0,0.15);
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}

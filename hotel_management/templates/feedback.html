@@ -1,0 +1,19 @@
+<div class="feedback-list">
+    <h1>📋 Customer Posted Feedback</h1>
+
+    {% for review in reviews %}
+    <div class="review-card">
+        <strong>👤 {{ review.customer_name }}</strong><br>
+        🚪 Room: {{ review.room_number }}<br>
+        📞 Phone: {{ review.phone }}<br>
+        ⭐ Rating: {{ review.rating }}/5<br>
+        💬 {{ review.message }}
+
+        <div class="review-time">
+            {{ review.created_at|date:"d-m-Y h:i A" }}
+        </div>
+    </div>
+    {% empty %}
+    <p>No customer feedback posted yet.</p>
+    {% endfor %}
+</div>

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>🛏️ Luxury Room Booking</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" placeholder="Enter full name" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" placeholder="Enter phone number" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label>ID Proof Number</label>
+        <input type="text" name="id_proof_number" placeholder="Aadhar / Passport" required>
+
+        <label>Room Number</label>
+        <input type="text" name="room_number" placeholder="Enter room number" required>
+
+        <label>Room Type</label>
+        <select name="room_type" id="room_type" onchange="calculateCost()" required>
+            <option value="Standard">Standard - ₹1000</option>
+            <option value="AC">AC - ₹2000</option>
+            <option value="Deluxe">Deluxe - ₹3500</option>
+        </select>
+
+        <label>Check In (Auto Today)</label>
+        <input type="text" id="check_in_display" readonly>
+
+        <label>Check Out</label>
+        <input type="date" name="check_out" id="check_out" onchange="calculateCost()" required>
+
+        <label>Estimated Room Cost</label>
+        <input type="text" id="estimated_cost" readonly>
+
+        <label>Food Charge</label>
+        <input type="number" name="food_charge" placeholder="Enter food charge" required>
+
+        <label>Service Charge</label>
+        <input type="number" name="service_charge" placeholder="Enter service charge" required>
+        <label>Payment Status</label>
+<select name="payment_status" required>
+    <option value="Paid">✅ Paid</option>
+    <option value="Not Paid">❌ Not Paid</option>
+</select>
+
+<label>Payment Method</label>
+<select name="payment_method" required>
+    <option value="Cash">💵 Cash</option>
+    <option value="UPI">📱 UPI</option>
+    <option value="Card">💳 Card</option>
+</select>
+<label>Service Charge</label>
+<input ...>
+
+        <button type="submit">Book Room</button>
+    </form>
+</div>
+
+<script>
+    const roomPrices = {
+        "Standard": 1000,
+        "AC": 2000,
+        "Deluxe": 3500
+    };
+
+    function calculateCost() {
+        const roomType = document.getElementById("room_type").value;
+        const checkOut = document.getElementById("check_out").value;
+        const today = new Date();
+
+        document.getElementById("check_in_display").value =
+            today.toISOString().split('T')[0];
+
+        if (!checkOut) return;
+
+        const outDate = new Date(checkOut);
+        const diffTime = outDate - today;
+        const days = Math.max(Math.ceil(diffTime / (1000 * 60 * 60 * 24)), 1);
+
+        const total = days * roomPrices[roomType];
+        document.getElementById("estimated_cost").value =
+            "₹ " + total + " (" + days + " day stay)";
+    }
+
+    window.onload = function() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById("check_out").setAttribute("min", today);
+        calculateCost();
+    }
+</script>
+{% endblock %}
